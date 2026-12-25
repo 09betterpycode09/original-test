@@ -14,14 +14,11 @@ const moves = {
 export default function Maze() {
     const [levelIndex, setLevelIndex] = useState(0)
     const [position, setPosition] = useState(levels[0].start)
-
-    const [taskOpen, setTaskOpen] = useState(false)
     const [pendingPosition, setPendingPosition] = useState(null)
-    const [taskCode, setTaskCode] = useState("")
     const [coins, setCoins] = useState(0)
     const [solvedTasks, setSolvedTasks] = useState([])
     const [activeTask, setActiveTask] = useState(null)
-    const [taskMessage, setTaskMessage] = useState("")
+
 
     const level = levels[levelIndex]
     const isFinished = position.x === level.finish.x && position.y === level.finish.y
@@ -63,8 +60,8 @@ export default function Maze() {
     return (
         <div className="bg-slate-950 w-full min-h-screen pt-10">
             {activeTask && (
-                <Task
-                    task={activeTask}
+
+                <Task task={activeTask}
                     onSuccess={() => {
                         setSolvedTasks((prev) => [
                             ...prev,
@@ -72,7 +69,6 @@ export default function Maze() {
                         ])
 
                         setCoins((prev) => prev + 10)
-
                         setPosition(pendingPosition)
                         setPendingPosition(null)
                         setActiveTask(null)
