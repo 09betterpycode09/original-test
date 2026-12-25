@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import enter from './assets/kirish-bg.svg'
 
 export default function Login({ onLogin }) {
   const [name, setName] = useState("");
@@ -15,7 +16,8 @@ export default function Login({ onLogin }) {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-slate-950 flex items-center justify-center p-4 bg-cover bg-center bg-fixed"
+      style={{ backgroundImage: `url(${enter})` }}>
       <form onSubmit={handleSubmit} className="w-full max-w-sm bg-slate-900 border border-teal-600 rounded-2xl p-8">
         <h1 className="text-3xl font-bold text-teal-400 text-center">Code Maze</h1>
         <label htmlFor="name" className="block text-slate-300 mt-6 mb-2">Ismingiz</label>
