@@ -1,6 +1,7 @@
-import robot from "./assets/robot.png";
-import done from "./assets/done.png";
-import { levels } from "./level";
+import React, { useState } from 'react'
+import robot from './assets/robot.png'
+import done from './assets/done.png'
+import { levels } from './level'
 export default function Maze() {
   const [levelIndex, setLevelIndex] = useState(0);
   return (
