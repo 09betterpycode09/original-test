@@ -1,6 +1,7 @@
 import Login from "./Login";
 import Home from "./Home";
 import Maze from "./Maze";
+import { useState } from "react";
 
 export default function App() {
   const [name, setName] = useState(
