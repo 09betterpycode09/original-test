@@ -14,6 +14,26 @@ export const levels = [
         ],
         start: { x: 0, y: 0 },
         finish: { x: 11, y: 7 },
+        tasks: [
+            {
+                x: 1,
+                y: 2,
+                title: "Robot Activation",
+                description: 'D-01 robot nomini console ga chiqar.',
+                check: (code) =>
+                    code.includes("D-01") &&
+                    code.includes("console.log")
+            },
+            {
+                x: 9,
+                y: 6,
+                title: "Energy Variable",
+                description: 'Energy nomli variable yarat va console ga chiqar.',
+                check: (code) =>
+                    code.includes("let energy") &&
+                    code.includes("console.log")
+            }
+        ],
     },
     {
         world: "World 1",

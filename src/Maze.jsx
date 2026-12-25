@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import robot from './assets/robot.png'
 import done from './assets/done.png'
 import { levels } from './level'
+import Task from './Task'
 
 const moves = {
     KeyW: { x: 0, y: -1 },
@@ -14,29 +15,44 @@ export default function Maze() {
     const [levelIndex, setLevelIndex] = useState(0)
     const [position, setPosition] = useState(levels[0].start)
 
+    const [taskOpen, setTaskOpen] = useState(false)
+    const [pendingPosition, setPendingPosition] = useState(null)
+    const [taskCode, setTaskCode] = useState("")
+    const [coins, setCoins] = useState(0)
+    const [solvedTasks, setSolvedTasks] = useState([])
+    const [activeTask, setActiveTask] = useState(null)
+    const [taskMessage, setTaskMessage] = useState("")
+
     const level = levels[levelIndex]
     const isFinished = position.x === level.finish.x && position.y === level.finish.y
 
     useEffect(() => {
         function handleKeyDown(e) {
             const move = moves[e.code]
-            if (!move || isFinished) return
-
-            setPosition((prev) => {
-                const x = prev.x + move.x
-                const y = prev.y + move.y
-                const cell = level.map[y]?.[x]
-
-                // xaritadan tashqari yoki devor bo'lsa, yurmaydi
-                if (cell === undefined || cell === 1) return prev
-
-                return { x, y }
-            })
+            if (!move || isFinished || activeTask) return
+            const x = position.x + move.x
+            const y = position.y + move.y
+            const cell = level.map[y]?.[x]
+            if (cell === undefined || cell === 1) return
+            if (cell === 2) {
+                const task = level.tasks?.find(
+                    (item) => item.x === x && item.y === y
+                )
+                if (task) {
+                    const taskId = `${levelIndex}-${x}-${y}`
+                    if (!solvedTasks.includes(taskId)) {
+                        setActiveTask({ ...task, id: taskId })
+                        setPendingPosition({ x, y })
+                        return
+                    }
+                }
+            }
+            setPosition({ x, y })
         }
 
         window.addEventListener("keydown", handleKeyDown)
         return () => window.removeEventListener("keydown", handleKeyDown)
-    }, [level, isFinished])
+    }, [level, isFinished, position, activeTask, solvedTasks, levelIndex])
 
     function changeLevel() {
         const nextIndex = (levelIndex + 1) % levels.length
@@ -46,6 +62,24 @@ export default function Maze() {
 
     return (
         <div className="bg-slate-950 w-full min-h-screen pt-10">
+            {activeTask && (
+                <Task
+                    task={activeTask}
+                    onSuccess={() => {
+                        setSolvedTasks((prev) => [
+                            ...prev,
+                            activeTask.id
+                        ])
+
+                        setCoins((prev) => prev + 10)
+
+                        setPosition(pendingPosition)
+                        setPendingPosition(null)
+                        setActiveTask(null)
+                    }}
+                />
+            )}
+
             <div
                 style={{
                     display: "grid",
