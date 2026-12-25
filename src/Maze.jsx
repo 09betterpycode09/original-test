@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import robot from './assets/robot.png'
 import done from './assets/done.png'
 import { levels } from './level'
