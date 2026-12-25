@@ -59,8 +59,8 @@ export default function Maze() {
     }
 
     return (
-        <div className="bg-slate-950 w-full min-h-screen pt-10 bg-no-repeat bg-cover"
-            style={{ backgroundImage: `url(${bg})`, }}>
+        <div className="bg-slate-950 bg-cover bg-center bg-fixed w-full min-h-screen pt-10"
+            style={{ backgroundImage: `url(${bg})` }}>
             <h1 className="text-[cyan] text-3xl font-bold text-center mb-5">Coding Maze</h1>
             <p className="text-white text-center mb-5">Level {levelIndex + 1} | Coin: {coins}</p>
             {activeTask && (
@@ -71,7 +71,6 @@ export default function Maze() {
                             ...prev,
                             activeTask.id
                         ])
-
                         setCoins((prev) => prev + 10)
                         setPosition(pendingPosition)
                         setPendingPosition(null)
@@ -80,28 +79,23 @@ export default function Maze() {
                 />
             )}
 
-            <div
-                style={{
-                    display: "grid",
-                    gridTemplateColumns: `repeat(${level.map[0].length}, minmax(0, 1fr))`
-                }}
-                className="w-200 border-8 rounded-2xl border-teal-600 shadow-lg shadow-teal-500/30 ms-60"
-            >
+            <div style={{
+                display: "grid",
+                gridTemplateColumns: `repeat(${level.map[0].length}, minmax(0, 1fr))`
+            }}
+                className="w-200 border-8 rounded-2xl border-teal-600 shadow-lg shadow-teal-500/30 ms-60">
                 {level.map.map((row, rowIndex) => (
                     row.map((item, colIndex) => {
                         const hasRobot = position.x === colIndex && position.y === rowIndex
                         const isFinishCell = level.finish.x === colIndex && level.finish.y === rowIndex
-
                         return (
-                            <div
-                                key={`${rowIndex}-${colIndex}`}
+                            <div key={`${rowIndex}-${colIndex}`}
                                 className={`aspect-square ${item === 1
                                     ? "bg-emerald-900 border border-emerald-500"
                                     : item === 2
                                         ? "bg-blue-500 border border-blue-400"
                                         : "bg-slate-900 border border-slate-800"
-                                    }`}
-                            >
+                                    }`}>
                                 {hasRobot && <img src={robot} alt="Robot" className="w-full h-full" />}
                                 {isFinishCell && !hasRobot && <img src={done} alt="Finish" className="w-full h-full" />}
                             </div>
@@ -111,10 +105,7 @@ export default function Maze() {
             </div>
 
             {isFinished && <p className="text-teal-400 text-2xl font-bold ms-60 mt-5">Level tugadi!</p>}
-
-            <button onClick={changeLevel} className="bg-teal-600 text-white px-6 py-3 rounded-xl mt-5 ms-60">
-                Keyingi Level
-            </button>
+            <button onClick={changeLevel} className="bg-teal-600 text-white px-6 py-3 rounded-xl mt-5 ms-60">Keyingi Level</button>
             <p className="text-[gray] text-center mt-3">W A S D bilan yur</p>
         </div>
     )
