@@ -3,6 +3,7 @@ import robot from './assets/robot.png'
 import done from './assets/done.png'
 import { levels } from './level'
 import Task from './Task'
+import bg from './assets/bg.svg'
 
 const moves = {
     KeyW: { x: 0, y: -1 },
@@ -58,7 +59,10 @@ export default function Maze() {
     }
 
     return (
-        <div className="bg-slate-950 w-full min-h-screen pt-10">
+        <div className="bg-slate-950 w-full min-h-screen pt-10 bg-no-repeat bg-cover"
+            style={{ backgroundImage: `url(${bg})`, }}>
+            <h1 className="text-[cyan] text-3xl font-bold text-center mb-5">Coding Maze</h1>
+            <p className="text-white text-center mb-5">Level {levelIndex + 1} | Coin: {coins}</p>
             {activeTask && (
 
                 <Task task={activeTask}
@@ -109,8 +113,9 @@ export default function Maze() {
             {isFinished && <p className="text-teal-400 text-2xl font-bold ms-60 mt-5">Level tugadi!</p>}
 
             <button onClick={changeLevel} className="bg-teal-600 text-white px-6 py-3 rounded-xl mt-5 ms-60">
-                Next Level
+                Keyingi Level
             </button>
+            <p className="text-[gray] text-center mt-3">W A S D bilan yur</p>
         </div>
     )
 }
